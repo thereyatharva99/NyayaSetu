@@ -81,8 +81,15 @@ const processGenerateSummary = async (job) => {
   return summary;
 };
 
+const mongoose = require('mongoose');
+
 const pollJobs = async () => {
   try {
+    // Prevent Mongoose buffering timeouts by skipping polling if MongoDB is not fully connected
+    if (mongoose.connection.readyState !== 1) {
+      return setImmediate(() => setTimeout(pollJobs, 5000));
+    }
+
     const job = await Job.findOneAndUpdate(
       { status: 'queued' },
       { status: 'processing' },

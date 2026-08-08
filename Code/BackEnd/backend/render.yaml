@@ -2,6 +2,7 @@ services:
   - type: web
     name: nyayasetu-backend
     env: node
+    rootDir: Code/BackEnd/backend
     buildCommand: npm install
     startCommand: npm start
     envVars:

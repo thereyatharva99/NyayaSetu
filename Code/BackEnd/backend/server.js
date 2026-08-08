@@ -111,20 +111,11 @@ app.get('/api/health', async (req, res) => {
 // Make uploads folder static
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
-// Serve static assets in production
-if (process.env.NODE_ENV === 'production') {
-  // Set static folder
-  app.use(express.static(path.join(__dirname, '../frontend/dist')));
-
-  // Serve the React app
-  app.get('*', (req, res) => {
-    res.sendFile(path.resolve(__dirname, '../frontend', 'dist', 'index.html'));
-  });
-} else {
-  app.get('/', (req, res) => {
-    res.send('API is running...');
-  });
-}
+// The frontend is deployed separately on Vercel. 
+// Just serve a basic API status on the root.
+app.get('/', (req, res) => {
+  res.send('NyayaSetu API is running');
+});
 
 // Error handler middleware
 app.use(errorHandler);
